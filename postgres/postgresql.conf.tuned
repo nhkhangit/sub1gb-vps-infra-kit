@@ -1,0 +1,9 @@
+# PostgreSQL Memory-Budgeted Tuning Profile for 957MB RAM VPS
+max_connections = 40
+shared_buffers = 128MB
+effective_cache_size = 384MB
+work_mem = 4MB
+maintenance_work_mem = 32MB
+wal_buffers = 4MB
+checkpoint_completion_target = 0.9
+random_page_cost = 1.1

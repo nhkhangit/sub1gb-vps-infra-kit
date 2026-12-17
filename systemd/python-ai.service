@@ -1,0 +1,23 @@
+[Unit]
+Description=Geometal Python FastAPI AI & MCP Service
+After=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=geometal
+ExecStart=/opt/geometal/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8888 --workers 1
+Restart=always
+RestartSec=5
+
+# Memory Ceiling (FinOps Sub-1GB Budget)
+MemoryHigh=192M
+MemoryMax=256M
+
+# Systemd Security Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

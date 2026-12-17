@@ -1,0 +1,24 @@
+[Unit]
+Description=Geometal Rust Axum Core API Service
+After=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=geometal
+ExecStart=/opt/geometal/bin/app-server
+Restart=always
+RestartSec=3
+
+# Memory Ceiling (FinOps Sub-1GB Budget)
+MemoryHigh=48M
+MemoryMax=64M
+
+# Systemd Security Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/opt/geometal
+
+[Install]
+WantedBy=multi-user.target
