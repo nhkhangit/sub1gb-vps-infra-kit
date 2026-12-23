@@ -28,6 +28,8 @@ flowchart TB
 | PostgreSQL 16 | [`postgres/postgresql.conf.tuned`](./postgres/postgresql.conf.tuned) | `256 MB` | Tuned `shared_buffers=128MB`, GIN FTS index |
 | **OS + Page Cache Headroom** | Verified by [`scripts/budget_verifier.py`](./scripts/budget_verifier.py) | **`333 MB`** | Prevents OOM-killer under traffic bursts |
 
+**Connection budget exercise.** Suppose PostgreSQL allows 160 connections and background jobs need 40. How large can each API pool be with 12 replicas? What changes when 15 replicas overlap during a rollout? [Check your calculation in the Vietnamese PostgreSQL exercise](https://geometal.store/system-design/postgresql).
+
 ## Automated Policy Gate & Live Benchmark Evidence
 
 - **Measured Production Benchmark (2026-12):** [`benchmarks/2026-12-live-footprint-report.md`](./benchmarks/2026-12-live-footprint-report.md) — `13.20 MB` Rust static `musl` binary, `461.7 KB` 14-tool WASM bundle, `624 MB` Compose ceiling (`333 MB` OS headroom), and `35–65 ms p50` live HTTPS latency across all 5 subdomains.
